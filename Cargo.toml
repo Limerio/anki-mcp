@@ -19,7 +19,7 @@ path = "src/bin/anki-mcp-health.rs"
 [dependencies]
 async-trait = "0.1"
 axum = "0.8"
-base64 = "0.22"
+base64 = "0.23"
 futures = "0.3"
 getrandom = "0.3"
 hex = "0.4"
