@@ -1,0 +1,10 @@
+.git
+.github
+target
+benchmark
+mcp
+tests
+.env*
+*.tar
+*.md
+requirements-dev.txt

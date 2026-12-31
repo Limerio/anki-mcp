@@ -1,0 +1,54 @@
+[package]
+name = "anki-mcp"
+version = "1.1.1"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "MCP server that lets AI assistants mine flashcards into Anki"
+repository = "https://github.com/Limerio/anki-mcp"
+default-run = "anki-mcp"
+
+[[bin]]
+name = "anki-mcp"
+path = "src/bin/anki-mcp.rs"
+
+[[bin]]
+name = "anki-mcp-health"
+path = "src/bin/anki-mcp-health.rs"
+
+[dependencies]
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.22"
+futures = "0.3"
+getrandom = "0.3"
+hex = "0.4"
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rmcp = { version = "3", features = [
+  "server",
+  "macros",
+  "transport-streamable-http-server",
+  "schemars",
+] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-normalization = "0.1"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
